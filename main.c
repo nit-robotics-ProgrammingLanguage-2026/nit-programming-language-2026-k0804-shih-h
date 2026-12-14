@@ -1,3 +1,39 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+/* 入力値の2進数ビット列を逆順にした値をポインタ経由で格納する関数 */
+void reverse_binary_bits(const int *input_ptr, int *reversed_ptr)
+{
+    int remaining_value = *input_ptr;
+    int reversed_value = 0;
+
+    /* 下位ビットから順に取り出し、上位ビットへ詰め直して反転する */
+    while (remaining_value > 0)
+    {
+        reversed_value = (reversed_value << 1) | (remaining_value & 1);
+        remaining_value >>= 1;
+    }
+
+    *reversed_ptr = reversed_value;
+}
+
+int main(void)
+{
+    int input_number = 0;
+    int reversed_number = 0;
+
+    if (scanf("%d", &input_number) != 1)
+    {
+        return 1;
+    }
+
+    /* 0以下の入力は仕様どおりNGとして終了する */
+    if (input_number <= 0)
+    {
+        printf("NG");
+        return 0;
+    }
+
+    reverse_binary_bits(&input_number, &reversed_number);
+    printf("%d,%d", input_number, reversed_number);
+    return 0;
+}
